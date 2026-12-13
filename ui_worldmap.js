@@ -44,9 +44,8 @@ let mapNodesData = {
   "2-2":    { id: "2-2",    world: 2, label: "2-2",    title: "無盡流沙海",   type: "stage",    unlocked: false, cleared: false, nextNormal: ["2-3"], neighbors: { left: "2-1", up: "2-1", right: "2-3" } },
   "2-3":    { id: "2-3",    world: 2, label: "2-3",    title: "太陽神殿",     type: "stage",    unlocked: false, cleared: false, nextNormal: ["2-5"], neighbors: { left: "2-2", up: "2-5", right: "2-5" } },
   "2-4":    { id: "2-4",    world: 2, label: "2-4",    title: "幽暗古礦坑",   type: "stage",    unlocked: false, cleared: false, nextNormal: ["2-5"], neighbors: { left: "2-1", down: "2-1", right: "2-5" } },
-  "2-5":    { id: "2-5",    world: 2, label: "2-4",    title: "沙暴巨蟲巢穴", type: "castle",   unlocked: false, cleared: false, neighbors: { left: "2-3", down: "2-3" } },
-  // 測試地圖（maps_test.js）：獨立節點，不和任何節點連接、不算進存檔的已通關數；只能用點擊進入
-  "2-9":    { id: "2-9",    world: 2, label: "2-test", title: "測試關卡",     type: "test",     unlocked: true,  cleared: false, neighbors: {} }
+  "2-5":    { id: "2-5",    world: 2, label: "2-4",    title: "沙暴巨蟲巢穴", type: "castle",   unlocked: false, cleared: false, neighbors: { left: "2-3", down: "2-3" } }
+  // 12/13：測試地圖 2-test（2-9、maps_test.js）已移除
 };
 
 function getWorldMapNodes() {
@@ -61,7 +60,7 @@ function getWorldMapNodes() {
     ];
   } else if (typeof wmW2NodePos === "function") {
     // 新大地圖美術：世界 2 是比畫面寬的捲軸地圖（座標是地圖座標，畫的時候扣掉鏡頭 wmCamX）
-    return ["2-0", "2-SHOP", "2-1", "2-2", "2-3", "2-4", "2-5", "2-9"].map(id => ({ ...mapNodesData[id], ...wmW2NodePos(id) }));
+    return ["2-0", "2-SHOP", "2-1", "2-2", "2-3", "2-4", "2-5"].map(id => ({ ...mapNodesData[id], ...wmW2NodePos(id) }));
   } else {
     // World 2 沙漠大地圖座標（岔路口往右上進補給屋、往右下進 2-1，2-1 分支 2-2->2-3 與 2-4 匯聚到 2-5）
     return [
@@ -71,8 +70,7 @@ function getWorldMapNodes() {
       { ...mapNodesData["2-2"],    x: width * 0.50, y: yBase + 85 },
       { ...mapNodesData["2-3"],    x: width * 0.68, y: yBase + 85 },
       { ...mapNodesData["2-4"],    x: width * 0.56, y: yBase - 35 },
-      { ...mapNodesData["2-5"],    x: width * 0.85, y: yBase + 15 },
-      { ...mapNodesData["2-9"],    x: width * 0.50, y: height * 0.86 }
+      { ...mapNodesData["2-5"],    x: width * 0.85, y: yBase + 15 }
     ];
   }
 }
