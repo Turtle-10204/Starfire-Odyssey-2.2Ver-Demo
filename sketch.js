@@ -127,6 +127,7 @@ function setup() {
 
   buildTexturePack();
 
+  useBlankLegacySprites();   // 12/13：舊主角動作圖已刪除（assets.js）
   spriteMetrics["walk"]      = measureSpriteMetrics(walkSpriteSheet, WALK_FRAME_COUNT);
   spriteMetrics["stand"]     = measureSpriteMetrics(standSpriteSheet, STAND_FRAME_COUNT);
   spriteMetrics["jump"]      = measureSpriteMetrics(jumpSpriteSheet, JUMP_FRAME_COUNT);
