@@ -1131,10 +1131,7 @@ function keyPressed() {
       }
       return;
     }
-    if (keyCode === 80 || key === 'p' || key === 'P') {
-      activateCreatorDebugMode();
-      return;
-    }
+    // 12/13：大地圖按 P 開創作者模式已移除（關卡不再調整）；連點左上角頭像 5 下照舊可以開
     if (key === 'i' || key === 'I') {
       showMapItemDrawer = !showMapItemDrawer;
       playSFX("mapMove");
