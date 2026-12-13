@@ -33,21 +33,20 @@ let itemArt = {};
 
 let spriteMetrics = {};
 
+// 12/13：舊主角動作圖刪除後的替身——1×1 透明圖，量出來的尺寸用預設值
+function useBlankLegacySprites() {
+  let blank = createImage(1, 1);
+  walkSpriteSheet = standSpriteSheet = jumpSpriteSheet = jumpMoveSpriteSheet = fallingSpriteSheet = blank;
+  attackSpriteSheet = squatSpriteSheet = squatMoveSpriteSheet = deadSpriteSheet = blank;
+}
+
 // 離線生成高質感像素材質包
 let textures = {};
 
 function preload() { 
-  walkSpriteSheet = loadImage("action/walk/ALL3.png"); 
-  standSpriteSheet = loadImage("action/stand/ALL1.png"); 
-  jumpSpriteSheet = loadImage("action/jump/ALL2.png"); 
-  jumpMoveSpriteSheet = loadImage("action/jumpforward/ALL4.png"); 
-  fallingSpriteSheet = loadImage("action/falling/ALL5.png"); 
-  
-  squatSpriteSheet = loadImage("action/squat_down/squat_down.png", () => {}, () => console.error("找不到蹲下圖片")); 
-  squatMoveSpriteSheet = loadImage("action/squat_down_move/squat_down_move.png", () => {}, () => console.error("找不到蹲下走路圖片")); 
-  deadSpriteSheet = loadImage("action/dead/momi_dead.png", () => {}, () => console.error("找不到死亡動畫圖片"));
-
-  attackSpriteSheet = loadImage("action/attackA/ALL5.png", () => {}, () => console.error("找不到攻擊圖片")); 
+  // 12/13：舊的主角動作圖（action/ 底下 walk、stand、jump…）已經刪除，角色全部用原創精靈圖（characters/）。
+  //   舊圖的變數改成一張 1×1 透明圖（setup 裡 useBlankLegacySprites 設定），原創圖萬一沒載到時畫面上就是空的，程式不會卡住
+  //   （之前直接刪檔會卡住：p5 的 preload 遇到讀不到、又沒寫失敗處理的 loadImage 會一直等）
   if (typeof loadCharacterSprites === "function") loadCharacterSprites();   // 原創角色精靈圖（character_sprites.js）
   muzzleFlashImg = loadImage("action/special_effects/muzzle_flash.png", () => {}, () => console.error("找不到槍口特效")); 
   hitEffectImg = loadImage("action/special_effects/hit_effect.png", () => {}, () => console.error("找不到擊中特效")); 
@@ -61,7 +60,7 @@ function preload() {
 } 
 
 function measureSpriteMetrics(img, frameCount) {
-  if (!img || img.width === 0) {
+  if (!img || img.width <= 1) {   // 12/13：舊動作圖的 1×1 替身也直接用預設值（不讀像素）
     return { contentHeight: 100, minY: 0, frameBottomPaddings: new Array(frameCount).fill(0), frameHeight: 100 };
   }
   img.loadPixels();
