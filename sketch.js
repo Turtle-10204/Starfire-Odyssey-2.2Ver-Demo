@@ -1231,12 +1231,13 @@ function getCameraGroundCap(viewWorldH) {
   return gy + CAMERA_GROUND_ROWS * TILE_SIZE - viewWorldH;
 }
 // 鏡頭可不可以高過地圖頂端：固定有天花板的地圖（洞內、城堡、秘室）不行；
-//   其他地圖看「目前畫面裡」最上面一排有沒有實心方塊（例如 2-5 的 Boss 房、2-2 頂到天的沙牆），有就不行
+//   其他地圖看「目前畫面裡」最上面一排有沒有實心方塊（例如 2-5 的 Boss 房、2-2 頂到天的沙牆）或流沙瀑布，有就不行
 function cameraCanGoAboveMapTop(camX, viewWorldW) {
   if ((typeof is2_1SubSecret !== "undefined" && is2_1SubSecret) || (currentWorld === 1 && currentLevel === 2 && !is1_2Intro) || currentLevel === 4) return false;
   if (!levelMap || !levelMap.length) return false;
   let T = TILE_SIZE, c0 = Math.max(0, Math.floor(camX / T)), c1 = Math.min(levelMap[0].length - 1, Math.ceil((camX + viewWorldW) / T));
-  for (let c = c0; c <= c1; c++) if (checkCollision(c * T + T / 2, T / 2, 2, 2)) return false;
+  // 12/14（總製作人實機：2-2 流沙瀑布從地圖頂端流下來，鏡頭高過頂端時瀑布上端會在半空中斷掉）：最上面一排有流沙 'Q' 也算
+  for (let c = c0; c <= c1; c++) if (checkCollision(c * T + T / 2, T / 2, 2, 2) || levelMap[0][c] === 'Q') return false;
   return true;
 }
 
