@@ -1,3 +1,232 @@
+/* === EDITOR_OVERRIDE_START:2-2 === */
+const __EDITOR_LEVEL_2_2 = {
+  "spawnCol": 2,
+  "spawnRow": 16,
+  "config": {
+    "id": "2-2",
+    "name": "無盡流沙海",
+    "totalRows": 28,
+    "totalCols": 255,
+    "checkpointCol": 128,
+    "spawnCol": 2,
+    "spawnRow": 16,
+    "isBossStage": false,
+    "theme": "quicksand",
+    "timeLimit": 420,
+    "hasSandstorm": true
+  },
+  "mapStrings": [
+    "                                                 QQQQQ                                                            SSSSSSSSS                    QQ                                                                                                              ",
+    "                                                 QQQQQ                                                              SSSSS                      QQ O                                                                                                            ",
+    "                                                 QQQQQ                                                               SSSS                      QQ  O       *                                                                                                   ",
+    "                                                QQQQQQQ                                                              SSSS                      QQ  O                                                                                                           ",
+    "                                                QG===GQ                                                              SSSS                      QQ  O   OOOOZ OO                                                                                                ",
+    "                                                QGOOOGQ                                                              SSS                       QQ   O O  OO  OOOO                                                                                              ",
+    "                        BMB                     QGOOOGQ                                                              SSS                       QQ   OO   GGGGGG  O                                                                                             ",
+    "                                                QGOOOGQ                                                              SS                        QQ   O K  GGGGGG   O                                                                   BB   BB                  ",
+    "                                                QGOOOGQ                                                              SS                        QQ   O K   GGGG    OO                                                            S               |              ",
+    "                   BBB     BBBB                 QGOOOGQ                                           OOOOO              SS                        QQ   GGG   GGGG     O                                                           SS               F              ",
+    "                                               QQGOOOGQQ                                         O     O             S            OOO          QQ         GGGG      O            GGOOO        OOOOOO                          SSS               F              ",
+    "                                               QGGOOOGGQ                                        O       O                     R  O   O         QQ         GGGG      O           GGGG OO      O                               SSSS               F              ",
+    "                  OO                           QGGOOOGGQ                                 OOOOO O         O                    R O     O      QQQQQQ       GGGG      O         GGGGGG  O     O                               SSSSS               F              ",
+    "                 O                           QQQGGOOOGGQ                                                  O                 GGGG       O  OO QGGGGQ       GGGG      OO       GGGGGGGG OO   O                               SSSSSS               F    CCCCC     ",
+    "                O                            QGGGG===GGQ                         OOOOO                    O                             OO   Q GG Q       GGGG       O      GGGGGGGGGGGGGGGGG                             SSSSSSS               F    CCCCC     ",
+    "               O                             QOOOOOOOOOQ                                                  O                             O == Q GG Q       GGGG     G      GGGGGGGGGGZ OOOOO B                            SSSSSSSS               F    CCCCC     ",
+    "              O                              QOOOOOZ OOQ    OOOOOOO    OOOOO                           K  O         OOOOO               O    Q GG Q       GGGG     GGGGGGGGGGGGGGGGG  OOOOO B                           SSSSSSSSS               F    CCCCC     ",
+    "          OOOO                     QQQQQQQQQQQOOOOO  OOQQQQQQQQQQQQQQ                                  KK O                             O    Q GG Q       GGGG     GGGGGGGGGGGGGGGGGGGGGGGGGG                          SSSSSSSSSS               F    CCCCC     ",
+    "GGGGGGGGGGGGGGGGQQQQQQQQQQQQQQQQQQQQGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQGGGGG         BBBBB              GGQQQQQQGGQQQQQQQQQGGGGQQQQQGGGGGGGGGGGGGGGGGGGGGGGGGGQQQQQQQQQQQQQQQQQQQQQQQGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
+    "GGGGGGGGGGGGGGGGQQQQQQQQQQQQQQQQQQQQGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQGGGGGG                          GGGQQQQQQGGQQQQQQQQQGGGGQQQQQGGGGGGGGGGGGGGGGGGGGGGGGGGQQQQQQQQQQQQQQQQQQQQQQQGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
+    "GGGGGGGGGGGGGGGGQQQQQQQQQQQQQQQQQQQQGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQGGGGGGG                       GGGGGQQQQQQGGQQQQQQQQQGGGGQQQQQGGGGGGGGGGGGGGGGGGGGGGGGGGQQQQQQQQQQQQQQQQQQQQQQQGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
+    "GGGGGGGGGGGGGGGQQQQQQQQQQQQQQQQQQQQQQGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQGGGGGGG                     GGGGGGQQQQQQGGQQQQQQQQQGGGGQQQQQGGGGGGGGGGGGGGGGGGGGGGGGGGQQQQQQQQQQQQQQQQQQQQQQQGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
+    "GGGGGGGGGGGGGGGQQQQQQQQQQQQQQQQQQQQQQGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQGGGGGGGG                  GGGGGGGGQQQQQQGGQQQQQQQQQGGGGQQQQQGGGGGGGGGGGGGGGGGGGGGGGGGGQQQQQQQQQQQQQQQQQQQQQQQGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
+    "GGGGGGGGGGGGGGGQQQQQQQQQQQQQQQQQQQQQQQGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQGGGGGGGGGG           GGGGGGGGGGGGQQQQQQGGQQQQQQQQQGGGGQQQQQGGGGGGGGGGGGGGGGGGGGGGGGGGQQQQQQQQQQQQQQQQQQQQQQQGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
+    "GGGGGGGGGGGGGGQQQQQQQQQQQQQQQQQQQQQQQQGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGQQQQQQGGQQQQQQQQQGGGGQQQQQGGGGGGGGGGGGGGGGGGGGGGGGGGQQQQQQQQQQQQQQQQQQQQQQQGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
+    "GGGGGGGGGGGGGGQQQQQQQQQQQQQQQQQQQQQQQQGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGQQQQQQGGQQQQQQQQQGGGGQQQQQGGGGGGGGGGGGGGGGGGGGGGGGGGQQQQQQQQQQQQQQQQQQQQQQQGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
+    "GGGGGGGGGGGGGGQQQQQQQQQQQQQQQQQQQQQQQQGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGQQQQQQGGQQQQQQQQQGGGGQQQQQGGGGGGGGGGGGGGGGGGGGGGGGGGQQQQQQQQQQQQQQQQQQQQQQQGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
+    "GGGGGGGGGGGGGGQQQQQQQQQQQQQQQQQQQQQQQQGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGQQQQQQGGQQQQQQQQQGGGGQQQQQGGGGGGGGGGGGGGGGGGGGGGGGGGQQQQQQQQQQQQQQQQQQQQQQQGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG"
+  ],
+  "enemySpawns": [
+    {
+      "type": "parakoopa",
+      "col": 38,
+      "row": 8
+    },
+    {
+      "type": "goomba",
+      "col": 135,
+      "row": 17
+    },
+    {
+      "type": "goomba",
+      "col": 131,
+      "row": 20
+    },
+    {
+      "type": "mimiccactus",
+      "col": 118,
+      "row": 23
+    },
+    {
+      "type": "mimiccactus",
+      "col": 120,
+      "row": 23
+    },
+    {
+      "type": "parakoopa",
+      "col": 166,
+      "row": 3
+    },
+    {
+      "type": "parakoopa",
+      "col": 174,
+      "row": 3
+    },
+    {
+      "type": "koopa",
+      "col": 107,
+      "row": 18
+    },
+    {
+      "type": "goomba",
+      "col": 177,
+      "row": 9
+    },
+    {
+      "type": "goomba",
+      "col": 176,
+      "row": 10
+    },
+    {
+      "type": "goomba",
+      "col": 175,
+      "row": 11
+    },
+    {
+      "type": "goomba",
+      "col": 173,
+      "row": 12
+    },
+    {
+      "type": "goomba",
+      "col": 172,
+      "row": 13
+    },
+    {
+      "type": "goomba",
+      "col": 171,
+      "row": 14
+    },
+    {
+      "type": "koopa",
+      "col": 178,
+      "row": 9
+    },
+    {
+      "type": "goomba",
+      "col": 224,
+      "row": 7
+    },
+    {
+      "type": "goomba",
+      "col": 217,
+      "row": 14
+    },
+    {
+      "type": "goomba",
+      "col": 231,
+      "row": 17
+    },
+    {
+      "type": "goomba",
+      "col": 236,
+      "row": 17
+    }
+  ],
+  "platformSpawns": [
+    {
+      "x": 920,
+      "y": 520,
+      "w": 120,
+      "h": 16,
+      "minX": 680,
+      "maxX": 1280,
+      "speed": 2,
+      "dx": 0
+    },
+    {
+      "x": 2840,
+      "y": 680,
+      "w": 120,
+      "h": 16,
+      "minX": 2720,
+      "maxX": 3000,
+      "speed": 2,
+      "dx": 0
+    },
+    {
+      "x": 3240,
+      "y": 600,
+      "w": 120,
+      "h": 16,
+      "minX": 3160,
+      "maxX": 3400,
+      "speed": 2,
+      "dx": 0
+    },
+    {
+      "x": 3600,
+      "y": 520,
+      "w": 120,
+      "h": 16,
+      "minX": 3520,
+      "maxX": 3760,
+      "speed": 2,
+      "dx": 0
+    },
+    {
+      "x": 7960,
+      "y": 520,
+      "w": 120,
+      "h": 16,
+      "minX": 7760,
+      "maxX": 8160,
+      "speed": 2,
+      "dx": 0
+    }
+  ],
+  "secretWallMap": [
+    "                                                                                                                                                                                                                                                               ",
+    "                                                                                                                                                                                                                                                               ",
+    "                                                                                                                                                                                                                                                               ",
+    "                                                                                                                                                                                                                                                               ",
+    "                                                  XXX                                                                                                                                                                                                          ",
+    "                                                  XXX                                                                                                                                                                                                          ",
+    "                                                  XXX                                                                                                                                                                                                          ",
+    "                                                  XXX                                                                                                                                                                                                          ",
+    "                                                  XXX                                                                                                                                                                                                          ",
+    "                                                  XXX                                                                                                                                                                                                          ",
+    "                                                  XXX                                                                                                                                                                                                          ",
+    "                                                  XXX                                                                                                                                                                                                          ",
+    "                                                  XXX                                                                                                                                                                                                          ",
+    "                                                  XXX                                                                                                                                                                                                          ",
+    "                                                  XXX                                                                                                                                                                                                          ",
+    "                                              XXXXXXXXX                                                                                                                                                                                                        ",
+    "                                              XXXXXXXXX                                                                                                                                                                                                        ",
+    "                                              XXXXXXXXX                                                                                                                                                                                                        ",
+    "                                                                                                                                                                                                                                                               ",
+    "                                                                                                                                                                                                                                                               ",
+    "                                                                                                                                                                                                                                                               ",
+    "                                                                                                                                                                                                                                                               ",
+    "                                                                                                                                                                                                                                                               ",
+    "                                                                                                                                                                                                                                                               ",
+    "                                                                                                                                                                                                                                                               ",
+    "                                                                                                                                                                                                                                                               ",
+    "                                                                                                                                                                                                                                                               ",
+    "                                                                                                                                                                                                                                                               "
+  ]
+};
+/* === EDITOR_OVERRIDE_END:2-2 === */
+
 /* === EDITOR_OVERRIDE_START:2-5 === */
 const __EDITOR_LEVEL_2_5 = {
   "spawnCol": 2,
@@ -18,7 +247,7 @@ const __EDITOR_LEVEL_2_5 = {
   "mapStrings": [
     "                                                                                                                                                                                    GZ                                                              GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
     "                                                                                                                                                                                    G                                                               G                                                   GGGGGGGGGGGGGGGGGGGGGGGG",
-    "                                                                                                                                               Z OOOOOOO                            GGG  GG                                                         G                                                   GGGGGGGGGGGGGGGGGGGGGGGG",
+    "                                                                                                                                               Z OOOOOOO                            GGG                                                             G                                                   GGGGGGGGGGGGGGGGGGGGGGGG",
     "                                                                                                                                                 OOOOOOO                             GG  GG                                                         G                                                   GGGGGGGGGGGGGGGGGGGGGGGG",
     "                                                                                                                                               SSS   SSS                             GG  GG                                                         G                                                   GGGGGGGGGGGGGGGGGGGGGGGG",
     "                                                       Z                                                                                         S   S                               GG  GG                                                         G                                                   GGGGGGGGGGGGGGGGGGGGGGGG",
@@ -212,7 +441,7 @@ const __EDITOR_LEVEL_2_5 = {
       "cx": 1620,
       "cy": 500,
       "angle": 0,
-      "speed": 0.032,
+      "speed": 0.022,
       "count": 15,
       "spacing": 20
     },
@@ -235,6 +464,8 @@ const __EDITOR_LEVEL_2_5 = {
   ]
 };
 /* === EDITOR_OVERRIDE_END:2-5 === */
+
+
 
 
 /* === EDITOR_OVERRIDE_START:2-4 === */
@@ -646,233 +877,6 @@ const __EDITOR_LEVEL_2_3 = {
 };
 /* === EDITOR_OVERRIDE_END:2-3 === */
 
-/* === EDITOR_OVERRIDE_START:2-2 === */
-const __EDITOR_LEVEL_2_2 = {
-  "spawnCol": 2,
-  "spawnRow": 16,
-  "config": {
-    "id": "2-2",
-    "name": "無盡流沙海",
-    "totalRows": 28,
-    "totalCols": 255,
-    "checkpointCol": 128,
-    "spawnCol": 2,
-    "spawnRow": 16,
-    "isBossStage": false,
-    "theme": "quicksand",
-    "timeLimit": 420
-  },
-  "mapStrings": [
-    "                                                 QQQQQ                                                            SSSSSSSSS                    QQ                                                                                                              ",
-    "                                                 QQQQQ                                                              SSSSS                      QQ O                                                                                                            ",
-    "                                                 QQQQQ                                                               SSSS                      QQ  O       *                                                                                                   ",
-    "                                                QQQQQQQ                                                              SSSS                      QQ  O                                                                                                           ",
-    "                                                QG===GQ                                                              SSSS                      QQ  O   OOOOZ OO                                                                                                ",
-    "                                                QGOOOGQ                                                              SSS                       QQ   O O  OO  OOOO                                                                                              ",
-    "                        BMB                     QGOOOGQ                                                              SSS                       QQ   OO   GGGGGG  O                                                                                             ",
-    "                                                QGOOOGQ                                                              SS                        QQ   O K  GGGGGG   O                                                                   BB   BB                  ",
-    "                                                QGOOOGQ                                                              SS                        QQ   O K   GGGG    OO                                                            S               |              ",
-    "                   BBB     BBBB                 QGOOOGQ                                           OOOOO              SS                        QQ   GGG   GGGG     O                                                           SS               F              ",
-    "                                               QQGOOOGQQ                                         O     O             S            OOO          QQ         GGGG      O            GGOOO        OOOOOO                          SSS               F              ",
-    "                                               QGGOOOGGQ                                        O       O                     R  O   O         QQ         GGGG      O           GGGG OO      O                               SSSS               F              ",
-    "                  OO                           QGGOOOGGQ                                 OOOOO O         O                    R O     O      QQQQQQ       GGGG      O         GGGGGG  O     O                               SSSSS               F              ",
-    "                 O                           QQQGGOOOGGQ                                                  O                 GGGG       O  OO QGGGGQ       GGGG      OO       GGGGGGGG OO   O                               SSSSSS               F    CCCCC     ",
-    "                O                            QGGGG===GGQ                         OOOOO                    O                             OO   Q GG Q       GGGG       O      GGGGGGGGGGGGGGGGG                             SSSSSSS               F    CCCCC     ",
-    "               O                             QOOOOOOOOOQ                                                  O                             O == Q GG Q       GGGG     G      GGGGGGGGGGZ OOOOO B                            SSSSSSSS               F    CCCCC     ",
-    "              O                              QOOOOOZ OOQ    OOOOOOO    OOOOO                           K  O         OOOOO               O    Q GG Q       GGGG     GGGGGGGGGGGGGGGGG  OOOOO B                           SSSSSSSSS               F    CCCCC     ",
-    "          OOOO                     QQQQQQQQQQQOOOOO  OOQQQQQQQQQQQQQQ                                  KK O                             O    Q GG Q       GGGG     GGGGGGGGGGGGGGGGGGGGGGGGGG                          SSSSSSSSSS               F    CCCCC     ",
-    "GGGGGGGGGGGGGGGGQQQQQQQQQQQQQQQQQQQQGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQGGGGG         BBBBB              GGQQQQQQGGQQQQQQQQQGGGGQQQQQGGGGGGGGGGGGGGGGGGGGGGGGGGQQQQQQQQQQQQQQQQQQQQQQQGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
-    "GGGGGGGGGGGGGGGGQQQQQQQQQQQQQQQQQQQQGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQGGGGGG                          GGGQQQQQQGGQQQQQQQQQGGGGQQQQQGGGGGGGGGGGGGGGGGGGGGGGGGGQQQQQQQQQQQQQQQQQQQQQQQGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
-    "GGGGGGGGGGGGGGGGQQQQQQQQQQQQQQQQQQQQGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQGGGGGGG                       GGGGGQQQQQQGGQQQQQQQQQGGGGQQQQQGGGGGGGGGGGGGGGGGGGGGGGGGGQQQQQQQQQQQQQQQQQQQQQQQGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
-    "GGGGGGGGGGGGGGGQQQQQQQQQQQQQQQQQQQQQQGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQGGGGGGG                     GGGGGGQQQQQQGGQQQQQQQQQGGGGQQQQQGGGGGGGGGGGGGGGGGGGGGGGGGGQQQQQQQQQQQQQQQQQQQQQQQGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
-    "GGGGGGGGGGGGGGGQQQQQQQQQQQQQQQQQQQQQQGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQGGGGGGGG                  GGGGGGGGQQQQQQGGQQQQQQQQQGGGGQQQQQGGGGGGGGGGGGGGGGGGGGGGGGGGQQQQQQQQQQQQQQQQQQQQQQQGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
-    "GGGGGGGGGGGGGGGQQQQQQQQQQQQQQQQQQQQQQQGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQGGGGGGGGGG           GGGGGGGGGGGGQQQQQQGGQQQQQQQQQGGGGQQQQQGGGGGGGGGGGGGGGGGGGGGGGGGGQQQQQQQQQQQQQQQQQQQQQQQGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
-    "GGGGGGGGGGGGGGQQQQQQQQQQQQQQQQQQQQQQQQGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGQQQQQQGGQQQQQQQQQGGGGQQQQQGGGGGGGGGGGGGGGGGGGGGGGGGGQQQQQQQQQQQQQQQQQQQQQQQGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
-    "GGGGGGGGGGGGGGQQQQQQQQQQQQQQQQQQQQQQQQGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGQQQQQQGGQQQQQQQQQGGGGQQQQQGGGGGGGGGGGGGGGGGGGGGGGGGGQQQQQQQQQQQQQQQQQQQQQQQGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
-    "GGGGGGGGGGGGGGQQQQQQQQQQQQQQQQQQQQQQQQGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGQQQQQQGGQQQQQQQQQGGGGQQQQQGGGGGGGGGGGGGGGGGGGGGGGGGGQQQQQQQQQQQQQQQQQQQQQQQGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
-    "GGGGGGGGGGGGGGQQQQQQQQQQQQQQQQQQQQQQQQGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGQQQQQQGGQQQQQQQQQGGGGQQQQQGGGGGGGGGGGGGGGGGGGGGGGGGGQQQQQQQQQQQQQQQQQQQQQQQGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG"
-  ],
-  "enemySpawns": [
-    {
-      "type": "parakoopa",
-      "col": 38,
-      "row": 8
-    },
-    {
-      "type": "goomba",
-      "col": 135,
-      "row": 17
-    },
-    {
-      "type": "goomba",
-      "col": 131,
-      "row": 20
-    },
-    {
-      "type": "mimiccactus",
-      "col": 118,
-      "row": 23
-    },
-    {
-      "type": "mimiccactus",
-      "col": 120,
-      "row": 23
-    },
-    {
-      "type": "parakoopa",
-      "col": 166,
-      "row": 3
-    },
-    {
-      "type": "parakoopa",
-      "col": 174,
-      "row": 3
-    },
-    {
-      "type": "koopa",
-      "col": 107,
-      "row": 18
-    },
-    {
-      "type": "goomba",
-      "col": 177,
-      "row": 9
-    },
-    {
-      "type": "goomba",
-      "col": 176,
-      "row": 10
-    },
-    {
-      "type": "goomba",
-      "col": 175,
-      "row": 11
-    },
-    {
-      "type": "goomba",
-      "col": 173,
-      "row": 12
-    },
-    {
-      "type": "goomba",
-      "col": 172,
-      "row": 13
-    },
-    {
-      "type": "goomba",
-      "col": 171,
-      "row": 14
-    },
-    {
-      "type": "koopa",
-      "col": 178,
-      "row": 9
-    },
-    {
-      "type": "goomba",
-      "col": 224,
-      "row": 7
-    },
-    {
-      "type": "goomba",
-      "col": 217,
-      "row": 14
-    },
-    {
-      "type": "goomba",
-      "col": 231,
-      "row": 17
-    },
-    {
-      "type": "goomba",
-      "col": 236,
-      "row": 17
-    }
-  ],
-  "platformSpawns": [
-    {
-      "x": 920,
-      "y": 520,
-      "w": 120,
-      "h": 16,
-      "minX": 760,
-      "maxX": 1200,
-      "speed": 2,
-      "dx": 0
-    },
-    {
-      "x": 2840,
-      "y": 680,
-      "w": 120,
-      "h": 16,
-      "minX": 2720,
-      "maxX": 3000,
-      "speed": 2,
-      "dx": 0
-    },
-    {
-      "x": 3240,
-      "y": 600,
-      "w": 120,
-      "h": 16,
-      "minX": 3160,
-      "maxX": 3400,
-      "speed": 2,
-      "dx": 0
-    },
-    {
-      "x": 3600,
-      "y": 520,
-      "w": 120,
-      "h": 16,
-      "minX": 3520,
-      "maxX": 3760,
-      "speed": 2,
-      "dx": 0
-    },
-    {
-      "x": 7960,
-      "y": 520,
-      "w": 120,
-      "h": 16,
-      "minX": 7760,
-      "maxX": 8160,
-      "speed": 2,
-      "dx": 0
-    }
-  ],
-  "secretWallMap": [
-    "                                                                                                                                                                                                                                                               ",
-    "                                                                                                                                                                                                                                                               ",
-    "                                                                                                                                                                                                                                                               ",
-    "                                                                                                                                                                                                                                                               ",
-    "                                                  XXX                                                                                                                                                                                                          ",
-    "                                                  XXX                                                                                                                                                                                                          ",
-    "                                                  XXX                                                                                                                                                                                                          ",
-    "                                                  XXX                                                                                                                                                                                                          ",
-    "                                                  XXX                                                                                                                                                                                                          ",
-    "                                                  XXX                                                                                                                                                                                                          ",
-    "                                                  XXX                                                                                                                                                                                                          ",
-    "                                                  XXX                                                                                                                                                                                                          ",
-    "                                                  XXX                                                                                                                                                                                                          ",
-    "                                                  XXX                                                                                                                                                                                                          ",
-    "                                                  XXX                                                                                                                                                                                                          ",
-    "                                              XXXXXXXXX                                                                                                                                                                                                        ",
-    "                                              XXXXXXXXX                                                                                                                                                                                                        ",
-    "                                              XXXXXXXXX                                                                                                                                                                                                        ",
-    "                                                                                                                                                                                                                                                               ",
-    "                                                                                                                                                                                                                                                               ",
-    "                                                                                                                                                                                                                                                               ",
-    "                                                                                                                                                                                                                                                               ",
-    "                                                                                                                                                                                                                                                               ",
-    "                                                                                                                                                                                                                                                               ",
-    "                                                                                                                                                                                                                                                               ",
-    "                                                                                                                                                                                                                                                               ",
-    "                                                                                                                                                                                                                                                               ",
-    "                                                                                                                                                                                                                                                               "
-  ]
-};
-/* === EDITOR_OVERRIDE_END:2-2 === */
 
 /* === EDITOR_OVERRIDE_START:2-1-sub === */
 const __EDITOR_CUSTOM_SUB_2_1 = {
