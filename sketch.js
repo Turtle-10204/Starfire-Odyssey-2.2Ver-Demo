@@ -1226,6 +1226,16 @@ function getCameraGroundCap(viewWorldH) {
   if (gy === null) return null;
   let feet = characterY + ((typeof prevHitboxH === "number" && prevHitboxH > 0) ? prevHitboxH : BASE_HITBOX_H) / 2;
   // 角色比地面低（往下走到比較低的地面、或掉進坑裡）：鏡頭跟著腳往下，腳下照樣留兩格（12/12：之前改用原本的死區，鏡頭會突然往下一拉再拉回來）
+  // 12/14（總製作人實機：2-2 在流沙池裡一沉一跳，鏡頭跟著上下晃動）：腳在流沙池裡（不含從地圖頂端流下來的流沙瀑布）時，
+  //   以流沙表面當地面、不算「往下走」，鏡頭照「露出兩格」停在流沙表面，不跟著下沉和跳起來上下晃（之前約上下 2 格）
+  let qc = Math.floor(characterX / TILE_SIZE), qr = Math.floor(feet / TILE_SIZE);
+  if (levelMap[qr] && levelMap[qr][qc] === 'Q') {
+    let sr = qr; while (sr > 0 && levelMap[sr - 1][qc] === 'Q') sr--;
+    if (sr > 0) {   // 流沙表面記成「站過的地面」：從流沙裡跳起來、還沒落回去時也照這個高度，不會一跳一沉鏡頭就上下晃
+      cameraGroundCache.ref = sr * TILE_SIZE; cameraGroundDescending = false;
+      return sr * TILE_SIZE + CAMERA_GROUND_ROWS * TILE_SIZE - viewWorldH;
+    }
+  }
   cameraGroundDescending = (feet > gy + TILE_SIZE / 2);
   // 12/12：往下時底下看多一點——鏡頭下移得比腳快（1.6 倍），慢慢變成腳在畫面 70%（之前一直只看得到兩格）；剛開始往下時跟原本連續，不會一拉
   if (cameraGroundDescending) return Math.min(gy + CAMERA_GROUND_ROWS * TILE_SIZE - viewWorldH + 1.6 * (feet - gy), feet - CAMERA_AIR_FEET_MAX * viewWorldH);
