@@ -684,8 +684,34 @@ LEVEL_ENEMIES["1-4"] = [
     "type": "goomba",
     "col": 137,
     "row": 9
+  },
+  {
+    "type": "lavajumper",
+    "col": 83,
+    "row": 21
+  },
+  {
+    "type": "skeleton",
+    "col": 93,
+    "row": 16
+  },
+  {
+    "type": "skeleton",
+    "col": 64,
+    "row": 14
+  },
+  {
+    "type": "lavajumper",
+    "col": 128,
+    "row": 22
+  },
+  {
+    "type": "lavajumper",
+    "col": 124,
+    "row": 21
   }
 ];
+
 
 LEVEL_PLATFORMS["1-4"] = [
   {
@@ -727,7 +753,6 @@ LEVEL_FIREBARS["1-4"] = [
     "count": 9,
     "spacing": 20
   },
-  
   {
     "cx": 4340,
     "cy": 500,
