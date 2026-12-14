@@ -1167,8 +1167,7 @@ const CAMERA_GROUND_ROWS = 2, CAMERA_GROUND_SPAN = 6;
 // 12/12（總製作人：在空中只看得到腳下兩格，反應不過來）：不在地面上時（空中、平台、高柱子頂），腳最多在畫面高度的這個比例，
 //   底下至少看得到約 30% 的畫面（電腦全螢幕約 6～7 格）；但不會比「站在地面時」的位置更低（靠近地面時照樣是兩格地板）
 const CAMERA_AIR_FEET_MAX = 0.70;
-const CAMERA_ABOVE_TOP_FULL = 4, CAMERA_ABOVE_TOP_NONE = 8;
-const CAMERA_BASE_SPAN = 24;   // 12/14：判斷「站過的地面」是不是高塔頂端時，比較左右各幾欄的地面（約一個半畫面寬）   // 12/12 晚：離地面幾格內鏡頭可以完全高過地圖頂端、幾格以上就不行（中間慢慢收回）
+const CAMERA_BASE_SPAN = 24;   // 12/14：「基準地面」取左右各幾欄地面高度的中位數（約一個半畫面寬）
 let cameraGroundCache = { map: null, tops: null, ref: null };
 let cameraGroundDescending = false;   // 角色比站過的地面低（往下走、掉坑）：鏡頭跟緊一點   // ref：主角最後一次「站在地面上」時的地面高度（12/12）
 function getCameraGroundTopY(col, span = CAMERA_GROUND_SPAN) {
@@ -1207,9 +1206,8 @@ function updateCameraGroundRef() {
     let tp = C.tops[Math.floor(x / T)];
     if (tp !== undefined && tp >= 0 && Math.abs(tp * T - feet) <= 6 && (med === null || tp * T >= med - 1.5 * T)) {
       C.ref = tp * T; C.standH = 0;
-      // 12/14：這塊地面比「附近一大片（左右各 CAMERA_BASE_SPAN 欄）地面的中位數」高幾格（高塔、高台頂端也可能被當成地面）
-      let wide = getCameraGroundTopY(Math.floor(characterX / T), CAMERA_BASE_SPAN);
-      C.refAboveBase = (wide === null) ? 0 : Math.max(0, (wide - C.ref) / T);
+      // 12/14：順便記下「附近一大片（左右各 CAMERA_BASE_SPAN 欄）地面的中位數」＝基準地面（高塔、土丘、階梯頂端不會把它拉高）
+      C.base = getCameraGroundTopY(Math.floor(characterX / T), CAMERA_BASE_SPAN);
       return true;
     }
   }
@@ -1222,6 +1220,9 @@ function getCameraGroundCap(viewWorldH) {
   if (typeof isPrologueMapLevel === "function" && isPrologueMapLevel()) return null;   // 序章兩段可操作場景：畫面構圖照原本（配合序章背景）
   let gy = getCameraGroundTopY(Math.floor(characterX / TILE_SIZE));
   if (cameraGroundCache.ref !== null && cameraGroundCache.map === levelMap) gy = cameraGroundCache.ref;   // 站過地面之後用站過的高度（還沒站過：用附近地形，例如剛進關）
+  // 12/14（總製作人實機：站上土丘、階梯頂、高塔時畫面跟著往上凸出去）：站過的地面比「基準地面」高時，照基準地面算（鏡頭不跟著土丘往上）；
+  //   比基準地面低（往下走、掉坑、低窪處）時照舊用站過的高度，鏡頭照樣往下跟
+  if (cameraGroundCache.map === levelMap && cameraGroundCache.base !== null && cameraGroundCache.base !== undefined && gy < cameraGroundCache.base) gy = cameraGroundCache.base;
   if (gy === null) return null;
   let feet = characterY + ((typeof prevHitboxH === "number" && prevHitboxH > 0) ? prevHitboxH : BASE_HITBOX_H) / 2;
   // 角色比地面低（往下走到比較低的地面、或掉進坑裡）：鏡頭跟著腳往下，腳下照樣留兩格（12/12：之前改用原本的死區，鏡頭會突然往下一拉再拉回來）
@@ -1285,18 +1286,16 @@ function updateCameraPosition(viewWorldW, viewWorldH) {
       targetCamY = Math.min(Math.max(targetCamY, feetY - CAMERA_AIR_FEET_MAX * viewWorldH), groundCap);
     }
     // 地圖比畫面矮、或地板很厚時（例如 1-1），要只露出兩格地板就得讓鏡頭高過地圖頂端（上面只有背景天空）。
-    //   12/9 的天花板規則改成：鏡頭最高停在「地圖頂端」和「站在地面時的位置」兩者較高的那個——跳再高也不會再往上。
-    //   畫面裡有天花板（洞內、城堡、Boss 房）時照舊停在地圖頂端
-    // 12/12 晚（總製作人實機：在 2-5 高處的移動平台上，鏡頭跑到地圖頂端上面、看起來像跑出地圖）：
-    //   只有落腳處靠近地面時（站過的地面上方 4 格內）才讓鏡頭高過地圖頂端；落腳處越高越收回，8 格以上就最多到地圖頂端
-    if (cameraCanGoAboveMapTop(cameraX, viewWorldW) && groundCap < minCameraY) {
-      let hTiles = cameraGroundCache.standH || 0;   // 最後落腳處比地面高幾格（從地面起跳的跳躍不算，鏡頭不會在跳躍中途收回）
-      // 12/14（總製作人實機：2-2、2-5 站上約 12 格高的高塔／高柱，鏡頭衝到地圖頂端上面很高的地方，離開塔頂後也沒收回）：
-      //   塔頂很寬、或周圍是階梯時，塔頂會被當成「地面」（ref 變高、standH＝0），上面的規則就以為人還在地面附近。
-      //   再加上「站過的地面比附近一大片地面高幾格」；一般地面（跟附近差不多高）時是 0，跟原本一樣
-      hTiles += cameraGroundCache.refAboveBase || 0;
-      let k = constrain((hTiles - CAMERA_ABOVE_TOP_FULL) / (CAMERA_ABOVE_TOP_NONE - CAMERA_ABOVE_TOP_FULL), 0, 1);
-      minCameraY = lerp(groundCap, minCameraY, k);
+    //   12/9 的天花板規則：鏡頭最高停在「地圖頂端」和「站在地面時的位置」兩者較高的那個——跳再高也不會再往上。
+    //   畫面裡有天花板（洞內、城堡、Boss 房）或流沙瀑布時照舊停在地圖頂端
+    // 12/14（總製作人實機）：
+    //   - 站上土丘、階梯頂、高塔（會被當成地面）時鏡頭跟著衝出地圖頂端（2-2、2-5）
+    //   - 12/12 晚的「落腳處越高、鏡頭越往地圖頂端收回」會讓人站越高、畫面反而越低（1-1 磚塊、階梯）
+    //   改成：「站在地面時的位置」一律用「基準地面」（附近一大片地面的中位數）算，不用腳下這塊地面；
+    //   一般地面跟原本一樣只露出兩格地板，站得再高鏡頭也不會再往上、也不會往下收回
+    if (cameraCanGoAboveMapTop(cameraX, viewWorldW)) {
+      let C2 = cameraGroundCache, b = (C2.base !== null && C2.base !== undefined) ? C2.base : getCameraGroundTopY(Math.floor(characterX / TILE_SIZE), CAMERA_BASE_SPAN);
+      if (b !== null) minCameraY = Math.min(minCameraY, b + CAMERA_GROUND_ROWS * TILE_SIZE - viewWorldH);
     }
   }
 
