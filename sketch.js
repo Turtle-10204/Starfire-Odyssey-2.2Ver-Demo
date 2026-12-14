@@ -1167,10 +1167,11 @@ const CAMERA_GROUND_ROWS = 2, CAMERA_GROUND_SPAN = 6;
 // 12/12（總製作人：在空中只看得到腳下兩格，反應不過來）：不在地面上時（空中、平台、高柱子頂），腳最多在畫面高度的這個比例，
 //   底下至少看得到約 30% 的畫面（電腦全螢幕約 6～7 格）；但不會比「站在地面時」的位置更低（靠近地面時照樣是兩格地板）
 const CAMERA_AIR_FEET_MAX = 0.70;
-const CAMERA_ABOVE_TOP_FULL = 4, CAMERA_ABOVE_TOP_NONE = 8;   // 12/12 晚：離地面幾格內鏡頭可以完全高過地圖頂端、幾格以上就不行（中間慢慢收回）
+const CAMERA_ABOVE_TOP_FULL = 4, CAMERA_ABOVE_TOP_NONE = 8;
+const CAMERA_BASE_SPAN = 24;   // 12/14：判斷「站過的地面」是不是高塔頂端時，比較左右各幾欄的地面（約一個半畫面寬）   // 12/12 晚：離地面幾格內鏡頭可以完全高過地圖頂端、幾格以上就不行（中間慢慢收回）
 let cameraGroundCache = { map: null, tops: null, ref: null };
 let cameraGroundDescending = false;   // 角色比站過的地面低（往下走、掉坑）：鏡頭跟緊一點   // ref：主角最後一次「站在地面上」時的地面高度（12/12）
-function getCameraGroundTopY(col) {
+function getCameraGroundTopY(col, span = CAMERA_GROUND_SPAN) {
   if (!levelMap || !levelMap.length) return null;
   if (cameraGroundCache.map !== levelMap) {   // 換地圖才重算（用跟角色碰撞一樣的規則判斷實心）
     let rows = levelMap.length, cols = levelMap[0].length, T = TILE_SIZE, tops = [];
@@ -1183,7 +1184,7 @@ function getCameraGroundTopY(col) {
     cameraGroundCache = { map: levelMap, tops, ref: null };
   }
   let tops = cameraGroundCache.tops, v = [];
-  for (let c = Math.max(0, col - CAMERA_GROUND_SPAN); c <= Math.min(tops.length - 1, col + CAMERA_GROUND_SPAN); c++) if (tops[c] >= 0) v.push(tops[c]);
+  for (let c = Math.max(0, col - span); c <= Math.min(tops.length - 1, col + span); c++) if (tops[c] >= 0) v.push(tops[c]);
   if (!v.length) return null;
   v.sort((x, y) => x - y);
   return v[Math.floor(v.length / 2)] * TILE_SIZE;
@@ -1204,7 +1205,13 @@ function updateCameraGroundRef() {
   let med = getCameraGroundTopY(Math.floor(characterX / T));
   for (let x of [characterX, characterX - hw + 1, characterX + hw - 1]) {
     let tp = C.tops[Math.floor(x / T)];
-    if (tp !== undefined && tp >= 0 && Math.abs(tp * T - feet) <= 6 && (med === null || tp * T >= med - 1.5 * T)) { C.ref = tp * T; C.standH = 0; return true; }
+    if (tp !== undefined && tp >= 0 && Math.abs(tp * T - feet) <= 6 && (med === null || tp * T >= med - 1.5 * T)) {
+      C.ref = tp * T; C.standH = 0;
+      // 12/14：這塊地面比「附近一大片（左右各 CAMERA_BASE_SPAN 欄）地面的中位數」高幾格（高塔、高台頂端也可能被當成地面）
+      let wide = getCameraGroundTopY(Math.floor(characterX / T), CAMERA_BASE_SPAN);
+      C.refAboveBase = (wide === null) ? 0 : Math.max(0, (wide - C.ref) / T);
+      return true;
+    }
   }
   // 站在平台、高台上：記下這個落腳處比地面高幾格（鏡頭要不要高過地圖頂端用這個判斷，跳躍中不變）
   C.standH = (C.ref !== null && C.ref !== undefined) ? Math.max(0, (C.ref - feet) / T) : 0;
@@ -1283,6 +1290,10 @@ function updateCameraPosition(viewWorldW, viewWorldH) {
     //   只有落腳處靠近地面時（站過的地面上方 4 格內）才讓鏡頭高過地圖頂端；落腳處越高越收回，8 格以上就最多到地圖頂端
     if (cameraCanGoAboveMapTop(cameraX, viewWorldW) && groundCap < minCameraY) {
       let hTiles = cameraGroundCache.standH || 0;   // 最後落腳處比地面高幾格（從地面起跳的跳躍不算，鏡頭不會在跳躍中途收回）
+      // 12/14（總製作人實機：2-2、2-5 站上約 12 格高的高塔／高柱，鏡頭衝到地圖頂端上面很高的地方，離開塔頂後也沒收回）：
+      //   塔頂很寬、或周圍是階梯時，塔頂會被當成「地面」（ref 變高、standH＝0），上面的規則就以為人還在地面附近。
+      //   再加上「站過的地面比附近一大片地面高幾格」；一般地面（跟附近差不多高）時是 0，跟原本一樣
+      hTiles += cameraGroundCache.refAboveBase || 0;
       let k = constrain((hTiles - CAMERA_ABOVE_TOP_FULL) / (CAMERA_ABOVE_TOP_NONE - CAMERA_ABOVE_TOP_FULL), 0, 1);
       minCameraY = lerp(groundCap, minCameraY, k);
     }
